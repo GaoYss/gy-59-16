@@ -328,6 +328,41 @@ th {
   color: #9b2424;
 }
 
+.rule-summary {
+  border: 1px solid #a7d7c5;
+  border-radius: 8px;
+  background: #f0faf4;
+  padding: 14px 16px;
+}
+
+.rule-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #1e6b3f;
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.rule-summary-items {
+  display: grid;
+  gap: 8px;
+}
+
+.rule-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2f5a46;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.rule-summary-item svg {
+  color: #1e6b3f;
+}
+
 .empty-state {
   display: grid;
   gap: 6px;

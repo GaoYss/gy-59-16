@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
-import { CheckCircle2, RefreshCcw, Save } from 'lucide-vue-next'
+import { CheckCircle2, RefreshCcw, Save, Calendar, Users, Clock } from 'lucide-vue-next'
 
 import { appointmentApi } from '../api/modules'
 import DataTable from '../components/DataTable.vue'
@@ -13,6 +13,7 @@ const appointments = ref([])
 const loading = ref(false)
 const saving = ref(false)
 const message = reactive({ text: '', type: 'info' })
+const successRuleSummary = ref(null)
 
 const form = reactive({
   studentName: '',
@@ -50,8 +51,10 @@ async function loadAppointments() {
 async function submitAppointment() {
   saving.value = true
   setMessage('')
+  successRuleSummary.value = null
   try {
-    await appointmentApi.create({ ...form })
+    const result = await appointmentApi.create({ ...form })
+    successRuleSummary.value = result.ruleSummary || null
     Object.assign(form, {
       studentName: '',
       idNumber: '',
@@ -92,6 +95,27 @@ onMounted(loadAppointments)
       </div>
 
       <MessageBar :message="message.text" :type="message.type" />
+
+      <div v-if="successRuleSummary" class="rule-summary">
+        <div class="rule-summary-heading">
+          <CheckCircle2 :size="18" />
+          <span>预约规则摘要 · {{ successRuleSummary.subject }}</span>
+        </div>
+        <div class="rule-summary-items">
+          <div class="rule-summary-item">
+            <Calendar :size="16" />
+            <span>提前预约：至少 {{ successRuleSummary.minIntervalDays }} 天</span>
+          </div>
+          <div class="rule-summary-item">
+            <Users :size="16" />
+            <span>每日名额：{{ successRuleSummary.maxDailySlots }} 人</span>
+          </div>
+          <div class="rule-summary-item">
+            <Clock :size="16" />
+            <span>周末预约：{{ successRuleSummary.allowWeekend ? '允许' : '不允许' }}</span>
+          </div>
+        </div>
+      </div>
 
       <label>
         <span>学员姓名</span>
